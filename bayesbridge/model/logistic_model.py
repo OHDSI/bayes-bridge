@@ -79,10 +79,10 @@ class LogisticModel(AbstractModel):
     @staticmethod
     def compute_polya_gamma_mean(shape, tilt):
         min_magnitude = 1e-5
-        pg_mean = shape.copy() / 2
+        pg_mean = shape.copy() / 4
         is_nonzero = (np.abs(tilt) > min_magnitude)
         pg_mean[is_nonzero] \
-            *= 1 / tilt[is_nonzero] \
+            *= 2 / tilt[is_nonzero] \
                * (np.exp(tilt[is_nonzero]) - 1) / (np.exp(tilt[is_nonzero]) + 1)
         return pg_mean
 
